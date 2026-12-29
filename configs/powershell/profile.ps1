@@ -45,7 +45,7 @@ foreach ($vcpkgHook in $vcpkgCandidates) {
 # 5. 终端代理快捷开关
 function proxy_on {
     param(
-        [int]$Port = 7897,
+        [int]$Port = 7890,
         [string]$HostAddr = '127.0.0.1'
     )
     $env:HTTP_PROXY  = "http://${HostAddr}:${Port}"

@@ -10,7 +10,6 @@ packages:
   - fd
   - bat
   - sd
-  - btop
   - lazygit
   - go
   - rust

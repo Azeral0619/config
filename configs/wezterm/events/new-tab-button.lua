@@ -39,11 +39,12 @@ local function build_choices()
 
    -- Add launch menu items (DefaultDomain)
    for _, v in ipairs(launch_menu) do
+      local icon = v.label:match('^SSH:') and 'icon_ssh' or 'icon_default'
       cells:update_segment_text('label_text', v.label)
 
       table.insert(choices, {
          id = tostring(idx),
-         label = wezterm.format(cells:render({ 'icon_default', 'label_text' })),
+         label = wezterm.format(cells:render({ icon, 'label_text' })),
       })
       table.insert(choices_data, {
          args = v.args,

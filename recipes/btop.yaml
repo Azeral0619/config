@@ -53,7 +53,6 @@ methods:
     kind: pkg
     os: [windows]
     pkg_manager: scoop
-    scoop_bucket: extras
     package: btop
     priority: 90
   - id: winget
