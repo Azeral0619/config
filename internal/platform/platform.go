@@ -67,37 +67,7 @@ func Detect() *Info {
 	}
 
 	// Detect package managers
-	pmChecks := []struct {
-		name string
-		bin  string
-	}{
-		{"apt", "apt-get"},
-		{"dnf", "dnf"},
-		{"yum", "yum"},
-		{"pacman", "pacman"},
-		{"zypper", "zypper"},
-		{"brew", "brew"},
-		{"snap", "snap"},
-		{"flatpak", "flatpak"},
-		{"winget", "winget"},
-		{"scoop", "scoop"},
-		{"choco", "choco"},
-		{"cargo", "cargo"},
-		{"go", "go"},
-		{"npm", "npm"},
-		{"pip", "pip3"},
-		{"pip", "pip"},
-	}
-	pmSeen := map[string]bool{}
-	for _, c := range pmChecks {
-		if pmSeen[c.name] {
-			continue
-		}
-		if _, err := exec.LookPath(c.bin); err == nil {
-			pmSeen[c.name] = true
-			info.PkgManagers = append(info.PkgManagers, c.name)
-		}
-	}
+	info.RefreshPkgManagers()
 
 	// Detect installed shells
 	shellChecks := []struct {
@@ -161,6 +131,44 @@ func envOrDefault(key, def string) string {
 		return v
 	}
 	return def
+}
+
+// RefreshPkgManagers re-scans PATH for available OS and language package managers.
+// Call this after installing a package manager (e.g. scoop, cargo, go, node) mid-apply.
+func (i *Info) RefreshPkgManagers() {
+	pmChecks := []struct {
+		name string
+		bin  string
+	}{
+		{"apt", "apt-get"},
+		{"dnf", "dnf"},
+		{"yum", "yum"},
+		{"pacman", "pacman"},
+		{"zypper", "zypper"},
+		{"brew", "brew"},
+		{"snap", "snap"},
+		{"flatpak", "flatpak"},
+		{"winget", "winget"},
+		{"scoop", "scoop"},
+		{"choco", "choco"},
+		{"cargo", "cargo"},
+		{"go", "go"},
+		{"npm", "npm"},
+		{"pip", "pip3"},
+		{"pip", "pip"},
+	}
+	pmSeen := map[string]bool{}
+	var found []string
+	for _, c := range pmChecks {
+		if pmSeen[c.name] {
+			continue
+		}
+		if _, err := exec.LookPath(c.bin); err == nil {
+			pmSeen[c.name] = true
+			found = append(found, c.name)
+		}
+	}
+	i.PkgManagers = found
 }
 
 // HasPkgManager reports whether a package manager is installed on this host.

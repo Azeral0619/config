@@ -1,0 +1,63 @@
+name: scoop
+description: Scoop command-line installer for Windows (interactive custom install directory)
+category: core
+binary: scoop
+version_cmd: "scoop --version"
+detect_paths:
+  - "%SCOOP%"
+  - "~/scoop"
+  - "D:/Programs/Scoop"
+methods:
+  - id: scoop-installer
+    description: Install Scoop to a user-chosen directory, enable aria2, and register core buckets
+    kind: script
+    os: [windows]
+    prompt_dir: true
+    install_dir: "{{.Home}}/scoop"
+    bin_subdirs: [shims]
+    env:
+      SCOOP: "{{.InstallDir}}"
+    install_cmd: |
+      $ErrorActionPreference = 'Stop'
+      $target = '{{.InstallDir}}'
+      $env:SCOOP = $target
+      [Environment]::SetEnvironmentVariable('SCOOP', $target, 'User')
+
+      if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+          Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+          $installerPath = Join-Path $env:TEMP 'envctl-scoop-install.ps1'
+          Invoke-RestMethod -Uri 'https://get.scoop.sh' -OutFile $installerPath
+          $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+          if ($isAdmin) {
+              & $installerPath -ScoopDir $target -RunAsAdmin
+          } else {
+              & $installerPath -ScoopDir $target
+          }
+          Remove-Item -Force -ErrorAction SilentlyContinue $installerPath
+      }
+
+      $shims = Join-Path $target 'shims'
+      if (($env:PATH -split ';') -notcontains $shims) {
+          $env:PATH = "$shims;$env:PATH"
+      }
+
+      scoop install git aria2 7zip innounp cacert
+      scoop config scoop_branch master
+      scoop config aria2-enabled true
+      scoop config scoop_repo https://github.com/ScoopInstaller/Scoop
+
+      foreach ($bucket in @('extras', 'java', 'versions')) {
+          scoop bucket add $bucket
+      }
+    update_cmd: |
+      scoop update
+    priority: 100
+
+  - id: detect
+    description: Adopt an existing Scoop installation
+    kind: detect
+    os: [windows]
+    bin_subdirs: [shims]
+    env:
+      SCOOP: "{{.InstallDir}}"
+    priority: 10

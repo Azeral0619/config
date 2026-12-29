@@ -90,3 +90,30 @@ func TestFindBinaryInDirStandaloneFallback(t *testing.T) {
 		t.Fatalf("got %q, want %q", got, rawBin)
 	}
 }
+
+func TestResolveInstallDirPromptDir(t *testing.T) {
+	p := &platform.Info{OS: "windows", Arch: "amd64", HomeDir: "/home/tester"}
+	cfg := config.DefaultConfig(t.TempDir())
+	st := &state.State{Packages: map[string]*state.InstalledPackage{}, Configs: map[string]*state.DeployedConfig{}}
+	eng := NewEngine(p, cfg, st, &recipe.Registry{})
+
+	origIn := ui.Global.In
+	origOut := ui.Global.Out
+	origYes := ui.Global.Yes
+	ui.Global.In = strings.NewReader("D:/Programs/Scoop\n")
+	ui.Global.Out = &bytes.Buffer{}
+	ui.Global.Yes = false
+	defer func() {
+		ui.Global.In = origIn
+		ui.Global.Out = origOut
+		ui.Global.Yes = origYes
+	}()
+
+	rec := &recipe.Recipe{Name: "scoop"}
+	m := recipe.Method{ID: "scoop-installer", Kind: "script", PromptDir: true, InstallDir: "{{.Home}}/scoop"}
+	got := eng.resolveInstallDir(rec, m, Options{})
+	want := filepath.Clean("D:/Programs/Scoop")
+	if got != want {
+		t.Fatalf("resolveInstallDir with PromptDir = %q, want %q", got, want)
+	}
+}

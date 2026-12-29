@@ -1,15 +1,14 @@
 name: windows
-description: Windows workstation profile (PowerShell + Scoop/Winget + GitHub Release CLI tools)
+description: Windows workstation profile (Scoop + Scoop bundle + PowerShell modules + dev tools & configs)
 packages:
-  - git
-  - oh-my-posh
+  - scoop
+  - scoop-apps
+  - pwsh-modules
   - neovim
   - fzf
   - ripgrep
   - fd
   - bat
-  - delta
-  - dust
   - sd
   - btop
   - lazygit
@@ -19,6 +18,7 @@ packages:
 configs:
   - git
   - wsl
+  - wezterm
   - pwsh-profile
   - nvim
   - pip

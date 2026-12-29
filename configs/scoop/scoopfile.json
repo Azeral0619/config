@@ -1,0 +1,61 @@
+{
+  "buckets": [
+    {
+      "Name": "main",
+      "Source": "https://github.com/ScoopInstaller/Main"
+    },
+    {
+      "Name": "extras",
+      "Source": "https://github.com/ScoopInstaller/Extras"
+    },
+    {
+      "Name": "java",
+      "Source": "https://github.com/ScoopInstaller/Java"
+    },
+    {
+      "Name": "versions",
+      "Source": "https://github.com/ScoopInstaller/Versions"
+    }
+  ],
+  "apps": [
+    { "Name": "7zip", "Source": "main" },
+    { "Name": "aria2", "Source": "main" },
+    { "Name": "bandizip", "Source": "extras" },
+    { "Name": "cacert", "Source": "main" },
+    { "Name": "cmake", "Source": "main" },
+    { "Name": "delta", "Source": "main" },
+    { "Name": "duf", "Source": "main" },
+    { "Name": "dust", "Source": "main" },
+    { "Name": "ffmpeg", "Source": "main" },
+    { "Name": "git", "Source": "main" },
+    { "Name": "innounp", "Source": "main" },
+    { "Name": "jetbrains-toolbox", "Source": "extras" },
+    { "Name": "listary", "Source": "extras" },
+    { "Name": "llvm", "Source": "main" },
+    { "Name": "lua-for-windows", "Source": "main" },
+    { "Name": "mingw", "Source": "main" },
+    { "Name": "miniconda3", "Source": "extras" },
+    { "Name": "moonlight", "Source": "extras" },
+    { "Name": "ninja", "Source": "main" },
+    { "Name": "nssm", "Source": "main" },
+    { "Name": "oh-my-posh", "Source": "main" },
+    { "Name": "openjdk", "Source": "java" },
+    { "Name": "pandoc", "Source": "main" },
+    { "Name": "postman", "Source": "extras" },
+    { "Name": "rtss", "Source": "extras" },
+    { "Name": "scoop-completion", "Source": "extras" },
+    { "Name": "sudo", "Source": "main" },
+    { "Name": "tealdeer", "Source": "main" },
+    { "Name": "translucenttb", "Source": "extras" },
+    { "Name": "twinkle-tray", "Source": "extras" },
+    { "Name": "typst", "Source": "main" },
+    { "Name": "vcpkg", "Source": "main" },
+    { "Name": "vcxsrv", "Source": "extras" },
+    { "Name": "vim", "Source": "main" },
+    { "Name": "wezterm-nightly", "Source": "versions" },
+    { "Name": "wget", "Source": "main" },
+    { "Name": "winrar", "Source": "extras" },
+    { "Name": "xmake", "Source": "main" },
+    { "Name": "zotero", "Source": "extras" }
+  ]
+}

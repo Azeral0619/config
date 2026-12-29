@@ -1,0 +1,28 @@
+name: pwsh-modules
+description: PowerShell prompt and completion modules (posh-git, Terminal-Icons, PSReadLine)
+category: shell
+configs:
+  - pwsh-profile
+methods:
+  - id: psgallery
+    description: Install PowerShell modules from PSGallery for CurrentUser
+    kind: script
+    os: [windows]
+    install_cmd: |
+      $ErrorActionPreference = 'Stop'
+      if (-not (Get-PackageProvider -Name NuGet -ErrorAction SilentlyContinue)) {
+          Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null
+      }
+      Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+      foreach ($mod in @('posh-git', 'Terminal-Icons')) {
+          if (-not (Get-Module -ListAvailable -Name $mod)) {
+              Install-Module -Name $mod -Scope CurrentUser -Force -AllowClobber
+          }
+      }
+    update_cmd: |
+      foreach ($mod in @('posh-git', 'Terminal-Icons')) {
+          if (Get-Module -ListAvailable -Name $mod) {
+              Update-Module -Name $mod -ErrorAction SilentlyContinue
+          }
+      }
+    priority: 100

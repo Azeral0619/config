@@ -24,9 +24,23 @@ if (Get-Module -ListAvailable -Name scoop-completion) {
     Import-Module -Name scoop-completion
 }
 
-# 4. vcpkg 补全（不用 vcpkg 可整段删除）
-$vcpkgHook = 'D:\Programs\Scoop\apps\vcpkg\current\scripts\posh-vcpkg'
-if (Test-Path $vcpkgHook) { Import-Module $vcpkgHook }
+# 4. vcpkg 补全（自动定位 Scoop 目录；不用 vcpkg 可整段删除）
+$scoopRoot = $env:SCOOP
+if (-not $scoopRoot) {
+    $scoopCmd = Get-Command scoop.ps1 -ErrorAction SilentlyContinue
+    if ($scoopCmd) {
+        $scoopRoot = (Get-Item $scoopCmd.Path).Directory.Parent.FullName
+    }
+}
+$vcpkgCandidates = @()
+if ($scoopRoot) { $vcpkgCandidates += Join-Path $scoopRoot 'apps\vcpkg\current\scripts\posh-vcpkg' }
+$vcpkgCandidates += 'D:\Programs\Scoop\apps\vcpkg\current\scripts\posh-vcpkg'
+foreach ($vcpkgHook in $vcpkgCandidates) {
+    if (Test-Path -LiteralPath $vcpkgHook) {
+        Import-Module $vcpkgHook
+        break
+    }
+}
 
 # 5. 终端代理快捷开关
 function proxy_on {

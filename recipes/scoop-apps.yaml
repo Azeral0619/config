@@ -1,0 +1,22 @@
+name: scoop-apps
+description: Declarative Windows Scoop app bundle (configs/scoop/scoopfile.json)
+category: core
+depends:
+  - scoop
+methods:
+  - id: scoop-import
+    description: Import all buckets and apps from configs/scoop/scoopfile.json via Scoop
+    kind: script
+    os: [windows]
+    install_cmd: |
+      $ErrorActionPreference = 'Stop'
+      $scoopfile = Join-Path '{{.RepoRoot}}' 'configs\scoop\scoopfile.json'
+      scoop config aria2-enabled true
+      scoop import $scoopfile
+    update_cmd: |
+      $ErrorActionPreference = 'Stop'
+      $scoopfile = Join-Path '{{.RepoRoot}}' 'configs\scoop\scoopfile.json'
+      scoop update
+      scoop import $scoopfile
+      scoop update *
+    priority: 100

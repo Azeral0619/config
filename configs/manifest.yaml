@@ -61,6 +61,13 @@ entries:
       darwin: ~/.config/nvim
       windows: "%LOCALAPPDATA%/nvim"
 
+  - name: wezterm
+    description: Cross-platform WezTerm terminal configuration (Lua + backdrops)
+    source: configs/wezterm
+    mode: symlink
+    target:
+      default: ~/.config/wezterm
+
   - name: zellij
     description: Zellij terminal multiplexer configuration
     source: configs/zellij/config.kdl

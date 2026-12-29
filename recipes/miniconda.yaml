@@ -26,6 +26,15 @@ methods:
         fi
     priority: 90
 
+  - id: scoop
+    description: Install Miniconda3 via Scoop extras bucket (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    scoop_bucket: extras
+    package: miniconda3
+    priority: 95
+
   - id: installer-script
     description: Download and install Miniconda3 silently (uses USTC mirror when mirrors enabled)
     kind: script

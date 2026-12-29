@@ -75,6 +75,7 @@ func (e *Engine) Install(rec *recipe.Recipe, opts Options) (*state.InstalledPack
 		if err := e.State.Save(); err != nil {
 			return installed, fmt.Errorf("save state: %w", err)
 		}
+		e.refreshProcessEnv(installed)
 	}
 
 	ui.Success("Installed %s via %s (version: %s)", rec.Name, method.ID, valueOrDash(installed.Version))
@@ -697,6 +698,7 @@ func (e *Engine) resolveInstallDir(rec *recipe.Recipe, m recipe.Method, opts Opt
 	if opts.InstallDir != "" {
 		return config.ExpandPath(opts.InstallDir)
 	}
+	defaultDir := ""
 	if m.InstallDir != "" {
 		vars := map[string]any{
 			"InstallDir": e.Config.InstallDir,
@@ -705,13 +707,63 @@ func (e *Engine) resolveInstallDir(rec *recipe.Recipe, m recipe.Method, opts Opt
 			"Name":       rec.Name,
 		}
 		if rendered, err := e.renderTemplate(m.InstallDir, vars); err == nil && rendered != "" {
-			return config.ExpandPath(rendered)
+			defaultDir = config.ExpandPath(rendered)
 		}
 	}
-	if m.ExtractMode == "binary" {
-		return e.Config.BinDir
+	if defaultDir == "" {
+		if m.ExtractMode == "binary" {
+			defaultDir = e.Config.BinDir
+		} else {
+			defaultDir = filepath.Join(e.Config.InstallDir, rec.Name)
+		}
 	}
-	return filepath.Join(e.Config.InstallDir, rec.Name)
+	if m.PromptDir && !opts.DryRun {
+		// If a package-specific env var like SCOOP is already configured, prefer it as prompt default.
+		if rec.Name == "scoop" {
+			if existing := os.Getenv("SCOOP"); existing != "" {
+				defaultDir = config.ExpandPath(existing)
+			}
+		}
+		chosen := ui.Input(fmt.Sprintf("Install directory for %s", rec.Name), defaultDir)
+		return config.ExpandPath(chosen)
+	}
+	return defaultDir
+}
+
+// refreshProcessEnv exposes newly installed package bin paths & env vars to the
+// current envctl process and re-detects package managers (e.g. after installing scoop).
+func (e *Engine) refreshProcessEnv(inst *state.InstalledPackage) {
+	if inst == nil {
+		return
+	}
+	for k, v := range inst.Env {
+		if k != "" && v != "" {
+			_ = os.Setenv(k, v)
+		}
+	}
+	if len(inst.BinPaths) > 0 {
+		orig := os.Getenv("PATH")
+		sep := string(os.PathListSeparator)
+		parts := strings.Split(orig, sep)
+		seen := map[string]bool{}
+		for _, p := range parts {
+			seen[strings.ToLower(filepath.Clean(p))] = true
+		}
+		var prepend []string
+		for _, bp := range inst.BinPaths {
+			if bp != "" && !seen[strings.ToLower(filepath.Clean(bp))] {
+				prepend = append(prepend, bp)
+			}
+		}
+		if len(prepend) > 0 {
+			newPath := strings.Join(prepend, sep)
+			if orig != "" {
+				newPath += sep + orig
+			}
+			_ = os.Setenv("PATH", newPath)
+		}
+	}
+	e.Platform.RefreshPkgManagers()
 }
 
 func (e *Engine) buildStateRecord(rec *recipe.Recipe, m recipe.Method, installDir, version string) *state.InstalledPackage {

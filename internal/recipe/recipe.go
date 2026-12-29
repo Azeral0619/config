@@ -56,6 +56,7 @@ type Method struct {
 
 	// Installation layout & shell environment registration
 	InstallDir  string            `yaml:"install_dir,omitempty"`
+	PromptDir   bool              `yaml:"prompt_dir,omitempty"`
 	BinSubdirs  []string          `yaml:"bin_subdirs,omitempty"`
 	LibSubdirs  []string          `yaml:"lib_subdirs,omitempty"`
 	Env         map[string]string `yaml:"env,omitempty"`
