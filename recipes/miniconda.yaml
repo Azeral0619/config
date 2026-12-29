@@ -27,7 +27,7 @@ methods:
     priority: 90
 
   - id: installer-script
-    description: Download and install Miniconda3 silently (uses TUNA mirror when mirrors enabled)
+    description: Download and install Miniconda3 silently (uses USTC mirror when mirrors enabled)
     kind: script
     os: [linux, darwin]
     install_dir: "{{.Home}}/miniconda3"
