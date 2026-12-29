@@ -1,0 +1,37 @@
+# Managed by envctl (source: configs/clang/clang-tidy)
+# Global fallback rules when a project has no local .clang-tidy.
+# Profile: Strict (bugprone + modernize + performance + readability + full cppcoreguidelines)
+---
+Checks: >
+  -*,
+  bugprone-*,
+  cppcoreguidelines-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length,
+  -readability-braces-around-statements,
+  -readability-named-parameter
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(?!.*(third_party|external|build|vcpkg|node_modules)).*'
+FormatStyle: file
+
+CheckOptions:
+  - key: readability-function-cognitive-complexity.Threshold
+    value: '35'
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: '_'
+...

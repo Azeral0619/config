@@ -21,6 +21,9 @@ configs:
   - wezterm
   - pwsh-profile
   - nvim
+  - clangd
+  - clang-format
+  - clang-tidy
   - pip
   - cargo
   - npm

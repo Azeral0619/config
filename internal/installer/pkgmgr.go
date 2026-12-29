@@ -35,8 +35,12 @@ func (pm *PkgManager) sudoPrefix() []string {
 	return nil
 }
 
-// Install installs a package using the given package manager.
+// Install installs one or more whitespace-separated packages using the given package manager.
 func (pm *PkgManager) Install(manager, pkg, ppa, scoopBucket string, dryRun bool) error {
+	pkgs := strings.Fields(pkg)
+	if len(pkgs) == 0 {
+		return fmt.Errorf("empty package name for %s", manager)
+	}
 	switch manager {
 	case "apt":
 		if ppa != "" {
@@ -51,36 +55,40 @@ func (pm *PkgManager) Install(manager, pkg, ppa, scoopBucket string, dryRun bool
 			}
 			pm.aptUpdated = true
 		}
-		return pm.runCmd(append(pm.sudoPrefix(), "apt-get", "install", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "apt-get", "install", "-y"), pkgs...), dryRun)
 
 	case "dnf":
-		return pm.runCmd(append(pm.sudoPrefix(), "dnf", "install", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "dnf", "install", "-y"), pkgs...), dryRun)
 	case "yum":
-		return pm.runCmd(append(pm.sudoPrefix(), "yum", "install", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "yum", "install", "-y"), pkgs...), dryRun)
 	case "pacman":
-		return pm.runCmd(append(pm.sudoPrefix(), "pacman", "-Sy", "--needed", "--noconfirm", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "pacman", "-Sy", "--needed", "--noconfirm"), pkgs...), dryRun)
 	case "zypper":
-		return pm.runCmd(append(pm.sudoPrefix(), "zypper", "install", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "zypper", "install", "-y"), pkgs...), dryRun)
 	case "brew":
-		return pm.runCmd([]string{"brew", "install", pkg}, dryRun)
+		return pm.runCmd(append([]string{"brew", "install"}, pkgs...), dryRun)
 	case "snap":
-		return pm.runCmd(append(pm.sudoPrefix(), "snap", "install", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "snap", "install"), pkgs...), dryRun)
 	case "scoop":
 		if scoopBucket != "" {
 			_ = pm.runCmd([]string{"scoop", "bucket", "add", scoopBucket}, dryRun)
 		}
-		return pm.runCmd([]string{"scoop", "install", pkg}, dryRun)
+		return pm.runCmd(append([]string{"scoop", "install"}, pkgs...), dryRun)
 	case "winget":
 		return pm.runCmd([]string{"winget", "install", "--id", pkg, "-e", "--accept-package-agreements", "--accept-source-agreements"}, dryRun)
 	case "choco":
-		return pm.runCmd([]string{"choco", "install", pkg, "-y"}, dryRun)
+		return pm.runCmd(append(append([]string{"choco", "install"}, pkgs...), "-y"), dryRun)
 	default:
 		return fmt.Errorf("unsupported package manager %q", manager)
 	}
 }
 
-// Upgrade upgrades a single package via the same package manager that installed it.
+// Upgrade upgrades one or more packages via the same package manager that installed them.
 func (pm *PkgManager) Upgrade(manager, pkg string, dryRun bool) error {
+	pkgs := strings.Fields(pkg)
+	if len(pkgs) == 0 {
+		return fmt.Errorf("empty package name for %s", manager)
+	}
 	switch manager {
 	case "apt":
 		if !pm.aptUpdated {
@@ -89,57 +97,61 @@ func (pm *PkgManager) Upgrade(manager, pkg string, dryRun bool) error {
 			}
 			pm.aptUpdated = true
 		}
-		return pm.runCmd(append(pm.sudoPrefix(), "apt-get", "install", "--only-upgrade", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "apt-get", "install", "--only-upgrade", "-y"), pkgs...), dryRun)
 	case "dnf":
-		return pm.runCmd(append(pm.sudoPrefix(), "dnf", "upgrade", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "dnf", "upgrade", "-y"), pkgs...), dryRun)
 	case "yum":
-		return pm.runCmd(append(pm.sudoPrefix(), "yum", "update", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "yum", "update", "-y"), pkgs...), dryRun)
 	case "pacman":
-		return pm.runCmd(append(pm.sudoPrefix(), "pacman", "-Syu", "--needed", "--noconfirm", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "pacman", "-Syu", "--needed", "--noconfirm"), pkgs...), dryRun)
 	case "zypper":
-		return pm.runCmd(append(pm.sudoPrefix(), "zypper", "update", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "zypper", "update", "-y"), pkgs...), dryRun)
 	case "brew":
-		return pm.runCmd([]string{"brew", "upgrade", pkg}, dryRun)
+		return pm.runCmd(append([]string{"brew", "upgrade"}, pkgs...), dryRun)
 	case "snap":
-		return pm.runCmd(append(pm.sudoPrefix(), "snap", "refresh", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "snap", "refresh"), pkgs...), dryRun)
 	case "scoop":
 		if !pm.scoopUpdated {
 			_ = pm.runCmd([]string{"scoop", "update"}, dryRun)
 			pm.scoopUpdated = true
 		}
-		return pm.runCmd([]string{"scoop", "update", pkg}, dryRun)
+		return pm.runCmd(append([]string{"scoop", "update"}, pkgs...), dryRun)
 	case "winget":
 		return pm.runCmd([]string{"winget", "upgrade", "--id", pkg, "-e", "--accept-package-agreements", "--accept-source-agreements"}, dryRun)
 	case "choco":
-		return pm.runCmd([]string{"choco", "upgrade", pkg, "-y"}, dryRun)
+		return pm.runCmd(append(append([]string{"choco", "upgrade"}, pkgs...), "-y"), dryRun)
 	default:
 		return fmt.Errorf("unsupported package manager %q", manager)
 	}
 }
 
-// Uninstall removes a package via its native package manager.
+// Uninstall removes one or more packages via their native package manager.
 func (pm *PkgManager) Uninstall(manager, pkg string, dryRun bool) error {
+	pkgs := strings.Fields(pkg)
+	if len(pkgs) == 0 {
+		return fmt.Errorf("empty package name for %s", manager)
+	}
 	switch manager {
 	case "apt":
-		return pm.runCmd(append(pm.sudoPrefix(), "apt-get", "remove", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "apt-get", "remove", "-y"), pkgs...), dryRun)
 	case "dnf":
-		return pm.runCmd(append(pm.sudoPrefix(), "dnf", "remove", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "dnf", "remove", "-y"), pkgs...), dryRun)
 	case "yum":
-		return pm.runCmd(append(pm.sudoPrefix(), "yum", "remove", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "yum", "remove", "-y"), pkgs...), dryRun)
 	case "pacman":
-		return pm.runCmd(append(pm.sudoPrefix(), "pacman", "-Rns", "--noconfirm", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "pacman", "-Rns", "--noconfirm"), pkgs...), dryRun)
 	case "zypper":
-		return pm.runCmd(append(pm.sudoPrefix(), "zypper", "remove", "-y", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "zypper", "remove", "-y"), pkgs...), dryRun)
 	case "brew":
-		return pm.runCmd([]string{"brew", "uninstall", pkg}, dryRun)
+		return pm.runCmd(append([]string{"brew", "uninstall"}, pkgs...), dryRun)
 	case "snap":
-		return pm.runCmd(append(pm.sudoPrefix(), "snap", "remove", pkg), dryRun)
+		return pm.runCmd(append(append(pm.sudoPrefix(), "snap", "remove"), pkgs...), dryRun)
 	case "scoop":
-		return pm.runCmd([]string{"scoop", "uninstall", pkg}, dryRun)
+		return pm.runCmd(append([]string{"scoop", "uninstall"}, pkgs...), dryRun)
 	case "winget":
 		return pm.runCmd([]string{"winget", "uninstall", "--id", pkg, "-e"}, dryRun)
 	case "choco":
-		return pm.runCmd([]string{"choco", "uninstall", pkg, "-y"}, dryRun)
+		return pm.runCmd(append(append([]string{"choco", "uninstall"}, pkgs...), "-y"), dryRun)
 	default:
 		return fmt.Errorf("unsupported package manager %q", manager)
 	}

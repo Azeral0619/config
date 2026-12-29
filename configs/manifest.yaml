@@ -114,6 +114,29 @@ entries:
     target:
       default: ~/.condarc
 
+  - name: clangd
+    description: Cross-platform clangd LSP configuration (CUDA flag filter, IWYU completion, InlayHints, clang-tidy)
+    source: configs/clangd/config.yaml
+    mode: symlink
+    target:
+      linux: ~/.config/clangd/config.yaml
+      darwin: ~/Library/Preferences/clangd/config.yaml
+      windows: "%LOCALAPPDATA%/clangd/config.yaml"
+
+  - name: clang-format
+    description: Global fallback .clang-format (LLVM style, 4-space indent, 120 columns)
+    source: configs/clang/clang-format
+    mode: symlink
+    target:
+      default: ~/.clang-format
+
+  - name: clang-tidy
+    description: Global fallback .clang-tidy (strict modern C++ + full cppcoreguidelines)
+    source: configs/clang/clang-tidy
+    mode: symlink
+    target:
+      default: ~/.clang-tidy
+
   - name: bin-extract
     description: Universal archive extraction helper script
     source: configs/bin/extract

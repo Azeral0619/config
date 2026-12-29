@@ -1,0 +1,37 @@
+# Managed by envctl (source: configs/clang/clang-format)
+# Global fallback style when a project has no local .clang-format.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: Auto
+
+# Indentation & Line Width
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+NamespaceIndentation: None
+
+# Alignment & Pointers
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignOperands: Align
+
+# Braces & Spacing
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatements
+
+# Includes
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+...

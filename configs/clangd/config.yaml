@@ -1,0 +1,59 @@
+# Managed by envctl (source: configs/clangd/config.yaml)
+# Cross-platform user config:
+#   Linux:   ~/.config/clangd/config.yaml
+#   macOS:   ~/Library/Preferences/clangd/config.yaml
+#   Windows: %LOCALAPPDATA%\clangd\config.yaml
+
+CompileFlags:
+  # Strip nvcc-only CLI flags from CUDA compile_commands.json so Clang frontend won't error.
+  Remove:
+    - -forward-unknown-to-host-compiler
+    - --forward-unknown-to-host-compiler
+    - --generate-code=*
+    - -gencode=*
+    - -gencode
+    - --expt-relaxed-constexpr
+    - --expt-extended-lambda
+    - -Xcompiler=*
+    - -Xcompiler
+    - --options-file
+    - -rdc=*
+    - --relocatable-device-code=*
+    - -arch=sm_*
+    - --gpu-architecture=*
+    - -Xcudafe
+    - --diag_suppress=*
+
+Index:
+  Background: Build
+  StandardLibrary: true
+
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: None
+  ClangTidy:
+    FastCheckFilter: Loose
+
+Completion:
+  AllScopes: true
+  HeaderInsertion: IWYU
+  ArgumentLists: FullPlaceholders
+  CodePatterns: All
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+  BlockEnd: false
+
+Hover:
+  ShowAKA: true
+
+---
+# CUDA source files: allow newer CUDA Toolkit versions with older Clang frontends.
+If:
+  PathMatch: .*\.(cu|cuh)$
+CompileFlags:
+  Add:
+    - --no-cuda-version-check

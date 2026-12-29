@@ -1,12 +1,16 @@
 name: dev
-description: Full developer workstation (base + Go, Rust, Node.js and registry mirrors)
+description: Full developer workstation (base + Go, Rust, Node.js, LLVM/clangd and registry mirrors)
 extends:
   - base
 packages:
   - go
   - rust
   - node
+  - llvm
 configs:
   - pip
   - cargo
   - npm
+  - clangd
+  - clang-format
+  - clang-tidy

@@ -1,0 +1,79 @@
+name: llvm
+description: LLVM/Clang C/C++ toolchain (clang, clangd, clang-format, clang-tidy)
+category: lang
+binary: clangd
+version_cmd: "clangd --version"
+configs:
+  - clangd
+  - clang-format
+  - clang-tidy
+detect_paths:
+  - /usr/bin
+  - /opt/homebrew/opt/llvm
+  - /usr/local/opt/llvm
+methods:
+  - id: apt
+    description: Install clang, clangd, clang-format, and clang-tidy via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: "clang clangd clang-format clang-tidy"
+    priority: 95
+
+  - id: pacman
+    description: Install clang (includes clangd, clang-format, clang-tidy) via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: clang
+    priority: 95
+
+  - id: dnf
+    description: Install clang and clang-tools-extra via dnf
+    kind: pkg
+    os: [linux]
+    distro: [fedora, rhel, centos]
+    pkg_manager: dnf
+    package: "clang clang-tools-extra"
+    priority: 95
+
+  - id: zypper
+    description: Install clang via zypper
+    kind: pkg
+    os: [linux]
+    distro: [opensuse]
+    pkg_manager: zypper
+    package: clang
+    priority: 90
+
+  - id: brew
+    description: Install LLVM (clang, clangd, clang-format, clang-tidy) via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: llvm
+    priority: 90
+
+  - id: scoop
+    description: Install LLVM toolchain via Scoop (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: llvm
+    priority: 95
+
+  - id: winget
+    description: Install LLVM toolchain via Winget (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: LLVM.LLVM
+    priority: 85
+
+  - id: detect
+    description: Adopt an existing LLVM/clangd installation
+    kind: detect
+    bin_subdirs: [bin]
+    priority: 10
