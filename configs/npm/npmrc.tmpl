@@ -1,0 +1,6 @@
+# Managed by envctl (template: configs/npm/npmrc.tmpl)
+{{- if .Mirrors.Enabled }}
+registry={{ .Mirrors.NPMRegistry }}
+{{- else }}
+registry=https://registry.npmjs.org/
+{{- end }}

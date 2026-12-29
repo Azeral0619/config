@@ -1,0 +1,44 @@
+name: oh-my-posh
+description: Cross-platform prompt theme engine for PowerShell, Fish, Bash, and Zsh
+category: shell
+binary: oh-my-posh
+version_cmd: "oh-my-posh version"
+configs:
+  - pwsh-profile
+methods:
+  - id: winget
+    description: Install oh-my-posh via Winget (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: JanDeDobbeleer.OhMyPosh
+    priority: 95
+  - id: scoop
+    description: Install oh-my-posh via Scoop (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: oh-my-posh
+    priority: 90
+  - id: brew
+    description: Install oh-my-posh via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: jandedobbeleer/oh-my-posh/oh-my-posh
+    priority: 90
+  - id: github-release
+    description: Download prebuilt oh-my-posh binary from GitHub Releases
+    kind: github_release
+    repo: JanDeDobbeleer/oh-my-posh
+    extract_mode: binary
+    binary_name: oh-my-posh
+    asset:
+      linux/amd64: "posh-linux-amd64"
+      linux/arm64: "posh-linux-arm64"
+      darwin/amd64: "posh-darwin-amd64"
+      darwin/arm64: "posh-darwin-arm64"
+      windows/amd64: "posh-windows-amd64.exe"
+      windows/arm64: "posh-windows-arm64.exe"
+    install_dir: "{{.BinDir}}"
+    priority: 85

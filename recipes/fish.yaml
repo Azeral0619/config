@@ -1,0 +1,102 @@
+name: fish
+description: Friendly Interactive Shell (supports apt PPA, native pkg, binary release, or source build)
+category: shell
+binary: fish
+version_cmd: "fish --version"
+configs:
+  - fish-config
+  - fish-plugins
+  - fish-functions
+  - fish-prompt
+  - fish-vars
+detect_paths:
+  - /usr/bin/fish
+  - /usr/local/bin/fish
+  - /opt/homebrew/bin/fish
+  - ~/.local/opt/fish/bin/fish
+methods:
+  - id: apt-ppa
+    description: Install latest Fish 4.x via Ubuntu PPA (auto-applies USTC mirror when mirrors enabled)
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu]
+    pkg_manager: apt
+    ppa: ppa:fish-shell/release-4
+    package: fish
+    priority: 100
+
+  - id: apt
+    description: Install Fish from default apt repository
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: fish
+    priority: 80
+
+  - id: pacman
+    description: Install Fish via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: fish
+    priority: 95
+
+  - id: dnf
+    description: Install Fish via dnf
+    kind: pkg
+    os: [linux]
+    distro: [fedora, rhel, centos]
+    pkg_manager: dnf
+    package: fish
+    priority: 95
+
+  - id: zypper
+    description: Install Fish via zypper
+    kind: pkg
+    os: [linux]
+    distro: [opensuse]
+    pkg_manager: zypper
+    package: fish
+    priority: 95
+
+  - id: brew
+    description: Install Fish via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: fish
+    priority: 95
+
+  - id: github-release
+    description: Download standalone prebuilt Linux binary from GitHub Releases
+    kind: github_release
+    os: [linux]
+    arch: [amd64, arm64]
+    repo: fish-shell/fish-shell
+    extract_mode: binary
+    binary_name: fish
+    asset:
+      linux/amd64: "fish-{{.Version}}-linux-x86_64.tar.xz"
+      linux/arm64: "fish-{{.Version}}-linux-aarch64.tar.xz"
+    install_dir: "{{.BinDir}}"
+    priority: 70
+
+  - id: source
+    description: Build Fish from source via CMake into ~/.local/opt/fish (auto-managed in PATH)
+    kind: source
+    os: [linux, darwin]
+    git_url: https://github.com/fish-shell/fish-shell.git
+    install_dir: "{{.InstallDir}}/fish"
+    bin_subdirs: [bin]
+    build_deps:
+      apt: [cmake, g++, gettext, libpcre2-dev, libncurses-dev]
+      dnf: [cmake, gcc-c++, gettext, pcre2-devel, ncurses-devel]
+      pacman: [cmake, base-devel, pcre2]
+      brew: [cmake, pcre2]
+    build_cmds:
+      - "cmake -B build -DCMAKE_INSTALL_PREFIX={{.InstallDir}} -DCMAKE_BUILD_TYPE=Release"
+      - "cmake --build build -j{{.Jobs}}"
+      - "cmake --install build"
+    priority: 40

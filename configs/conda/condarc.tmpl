@@ -1,0 +1,20 @@
+# Managed by envctl (template: configs/conda/condarc.tmpl)
+channels:
+  - defaults
+show_channel_urls: true
+{{- if .Mirrors.Enabled }}
+default_channels:
+  - {{ .Mirrors.CondaMirror }}/pkgs/main
+  - {{ .Mirrors.CondaMirror }}/pkgs/r
+  - {{ .Mirrors.CondaMirror }}/pkgs/msys2
+custom_channels:
+  conda-forge: {{ .Mirrors.CondaMirror }}/cloud
+  msys2: {{ .Mirrors.CondaMirror }}/cloud
+  bioconda: {{ .Mirrors.CondaMirror }}/cloud
+  menpo: {{ .Mirrors.CondaMirror }}/cloud
+  pytorch: {{ .Mirrors.CondaMirror }}/cloud
+  simpleitk: {{ .Mirrors.CondaMirror }}/cloud
+{{- if .Mirrors.CondaNvidia }}
+  nvidia: {{ .Mirrors.CondaNvidia }}
+{{- end }}
+{{- end }}

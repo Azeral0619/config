@@ -1,0 +1,14 @@
+# Built binaries & release artifacts
+/bin/
+/dist/
+*.exe
+
+# Local overrides & temporary files
+local.yaml
+*.local.yaml
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.swp
+*~

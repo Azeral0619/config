@@ -1,0 +1,47 @@
+name: tldr
+description: Fast tealdeer tldr client for simplified man pages
+category: cli
+binary: tldr
+version_cmd: "tldr --version"
+methods:
+  - id: github-release
+    description: Download prebuilt tealdeer (tldr) binary from GitHub Releases
+    kind: github_release
+    repo: tealdeer-rs/tealdeer
+    extract_mode: binary
+    binary_name: tldr
+    asset:
+      linux/amd64: "tealdeer-linux-x86_64-musl"
+      linux/arm64: "tealdeer-linux-aarch64-musl"
+      darwin/amd64: "tealdeer-macos-x86_64"
+      darwin/arm64: "tealdeer-macos-aarch64"
+      windows/amd64: "tealdeer-windows-x86_64-msvc.exe"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install tealdeer via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: tealdeer
+    priority: 90
+  - id: pacman
+    description: Install tealdeer via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: tealdeer
+    priority: 90
+  - id: scoop
+    description: Install tealdeer via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: tealdeer
+    priority: 90
+  - id: cargo
+    description: Install tealdeer via Cargo
+    kind: cargo
+    package: tealdeer
+    priority: 50

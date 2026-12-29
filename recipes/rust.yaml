@@ -1,0 +1,45 @@
+name: rust
+description: Rust toolchain via rustup (auto-applies USTC rust-static mirror when mirrors enabled)
+category: lang
+binary: rustc
+version_cmd: "rustc --version"
+configs:
+  - cargo
+detect_paths:
+  - ~/.cargo
+methods:
+  - id: rustup-script
+    description: Install/update Rust via rustup (Unix)
+    kind: script
+    os: [linux, darwin]
+    install_dir: "{{.Home}}/.cargo"
+    bin_subdirs: [bin]
+    install_cmd: |
+      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+    update_cmd: |
+      rustup update
+    uninstall_cmd: |
+      rustup self uninstall -y
+    priority: 95
+
+  - id: winget
+    description: Install Rustup via Winget (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: Rustlang.Rustup
+    priority: 90
+
+  - id: scoop
+    description: Install Rustup via Scoop (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: rustup
+    priority: 85
+
+  - id: detect
+    description: Adopt existing Rust toolchain in ~/.cargo
+    kind: detect
+    bin_subdirs: [bin]
+    priority: 10

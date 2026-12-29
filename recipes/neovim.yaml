@@ -1,0 +1,100 @@
+name: neovim
+description: Hyperextensible Vim-based text editor
+category: editor
+binary: nvim
+version_cmd: "nvim --version"
+configs:
+  - nvim
+detect_paths:
+  - /opt/nvim
+  - /usr/local/nvim
+  - ~/.local/opt/neovim
+  - ~/.local/opt/nvim
+methods:
+  - id: github-release
+    description: Official Neovim prebuilt release archive (always latest stable)
+    kind: github_release
+    repo: neovim/neovim
+    extract_mode: dir
+    asset:
+      linux/amd64: "nvim-linux-x86_64.tar.gz"
+      linux/arm64: "nvim-linux-arm64.tar.gz"
+      darwin/amd64: "nvim-macos-x86_64.tar.gz"
+      darwin/arm64: "nvim-macos-arm64.tar.gz"
+      windows/amd64: "nvim-win64.zip"
+    install_dir: "{{.InstallDir}}/nvim"
+    bin_subdirs: [bin]
+    priority: 95
+
+  - id: brew
+    description: Install Neovim via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: neovim
+    priority: 90
+
+  - id: pacman
+    description: Install Neovim via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: neovim
+    priority: 90
+
+  - id: dnf
+    description: Install Neovim via dnf
+    kind: pkg
+    os: [linux]
+    distro: [fedora]
+    pkg_manager: dnf
+    package: neovim
+    priority: 85
+
+  - id: apt
+    description: Install Neovim via apt (distro version may be older)
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: neovim
+    priority: 60
+
+  - id: scoop
+    description: Install Neovim via Scoop (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: neovim
+    priority: 92
+
+  - id: winget
+    description: Install Neovim via Winget (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: Neovim.Neovim
+    priority: 88
+
+  - id: source
+    description: Build Neovim from source into ~/.local/opt/nvim
+    kind: source
+    os: [linux, darwin]
+    git_url: https://github.com/neovim/neovim.git
+    branch: stable
+    install_dir: "{{.InstallDir}}/nvim"
+    bin_subdirs: [bin]
+    build_deps:
+      apt: [ninja-build, gettext, cmake, curl, build-essential]
+      brew: [ninja, cmake, gettext, curl]
+    build_cmds:
+      - "make CMAKE_BUILD_TYPE=RelWithDebInfo CMAKE_INSTALL_PREFIX={{.InstallDir}} -j{{.Jobs}}"
+      - "make install"
+    priority: 30
+
+  - id: detect
+    description: Adopt an existing local Neovim directory (/opt/nvim, etc.)
+    kind: detect
+    bin_subdirs: [bin]
+    priority: 10

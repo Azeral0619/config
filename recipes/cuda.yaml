@@ -1,0 +1,20 @@
+name: cuda
+description: NVIDIA CUDA Toolkit path detection & shell environment management
+category: ml
+binary: nvcc
+version_cmd: "nvcc --version"
+detect_paths:
+  - /usr/local/cuda
+  - /usr/local/cuda-*
+  - /opt/cuda*
+  - ~/local/cuda*
+methods:
+  - id: detect
+    description: Detect installed CUDA Toolkit and register CUDA_HOME / PATH / LD_LIBRARY_PATH
+    kind: detect
+    os: [linux]
+    bin_subdirs: [bin]
+    lib_subdirs: [lib64]
+    env:
+      CUDA_HOME: "{{.InstallDir}}"
+    priority: 100

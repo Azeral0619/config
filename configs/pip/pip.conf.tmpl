@@ -1,0 +1,10 @@
+# Managed by envctl (template: configs/pip/pip.conf.tmpl)
+{{- if .Mirrors.Enabled }}
+[global]
+index-url = {{ .Mirrors.PyPI }}
+[install]
+trusted-host = {{ .Mirrors.PyPIHost }}
+{{- else }}
+[global]
+index-url = https://pypi.org/simple
+{{- end }}

@@ -1,0 +1,65 @@
+name: go
+description: Go programming language toolchain
+category: lang
+binary: go
+version_cmd: "go version"
+detect_paths:
+  - /usr/local/go
+  - /opt/go
+  - ~/local/go
+  - ~/.local/opt/go
+methods:
+  - id: archive
+    description: Download latest official Go release archive (auto-configures GOROOT, GOPATH, PATH)
+    kind: archive
+    version_url: "https://go.dev/VERSION?m=text"
+    extract_mode: dir
+    url:
+      linux/amd64: "https://go.dev/dl/{{.Version}}.linux-amd64.tar.gz"
+      linux/arm64: "https://go.dev/dl/{{.Version}}.linux-arm64.tar.gz"
+      darwin/amd64: "https://go.dev/dl/{{.Version}}.darwin-amd64.tar.gz"
+      darwin/arm64: "https://go.dev/dl/{{.Version}}.darwin-arm64.tar.gz"
+      windows/amd64: "https://go.dev/dl/{{.Version}}.windows-amd64.zip"
+      windows/arm64: "https://go.dev/dl/{{.Version}}.windows-arm64.zip"
+    install_dir: "{{.InstallDir}}/go"
+    bin_subdirs: [bin]
+    env:
+      GOROOT: "{{.InstallDir}}"
+      GOPATH: "{{.Home}}/go"
+    post_install:
+      - "go env -w GO111MODULE=on"
+      - "{{if .Mirrors.Enabled}}go env -w GOPROXY={{.Mirrors.GoProxy}}{{end}}"
+    priority: 95
+
+  - id: brew
+    description: Install Go via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: go
+    priority: 85
+
+  - id: scoop
+    description: Install Go via Scoop (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: go
+    priority: 90
+
+  - id: winget
+    description: Install Go via Winget (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: GoLang.Go
+    priority: 85
+
+  - id: detect
+    description: Adopt existing Go installation (/usr/local/go, /opt/go, etc.)
+    kind: detect
+    bin_subdirs: [bin]
+    env:
+      GOROOT: "{{.InstallDir}}"
+      GOPATH: "{{.Home}}/go"
+    priority: 10

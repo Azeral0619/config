@@ -1,0 +1,54 @@
+name: delta
+description: Syntax-highlighting pager for git, diff, and grep output
+category: cli
+binary: delta
+version_cmd: "delta --version"
+methods:
+  - id: github-release
+    description: Download prebuilt git-delta binary from GitHub Releases
+    kind: github_release
+    repo: dandavison/delta
+    extract_mode: binary
+    binary_name: delta
+    asset:
+      linux/amd64: "delta-{{.Version}}-x86_64-unknown-linux-musl.tar.gz"
+      linux/arm64: "delta-{{.Version}}-aarch64-unknown-linux-gnu.tar.gz"
+      darwin/amd64: "delta-{{.Version}}-x86_64-apple-darwin.tar.gz"
+      darwin/arm64: "delta-{{.Version}}-aarch64-apple-darwin.tar.gz"
+      windows/amd64: "delta-{{.Version}}-x86_64-pc-windows-msvc.zip"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install git-delta via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: git-delta
+    priority: 90
+  - id: pacman
+    description: Install git-delta via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: git-delta
+    priority: 90
+  - id: scoop
+    description: Install delta via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: delta
+    priority: 90
+  - id: winget
+    description: Install delta via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: dandavison.delta
+    priority: 85
+  - id: cargo
+    description: Install git-delta via Cargo
+    kind: cargo
+    package: git-delta
+    priority: 50

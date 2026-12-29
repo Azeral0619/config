@@ -1,0 +1,140 @@
+# Hybrid Dotfiles Manifest
+# Modes:
+#   symlink  - bidirectional symlink (falls back to copy on unprivileged Windows)
+#   template - rendered via Go text/template using envctl.yaml + ~/.config/envctl/local.yaml
+#   copy     - copied directly; use `envctl config capture` to sync edits back into repo
+
+entries:
+  - name: git
+    description: Git global config (delta pager, diff3, identity & optional proxy)
+    source: configs/git/gitconfig.tmpl
+    mode: template
+    target:
+      default: ~/.gitconfig
+
+  - name: fish-config
+    description: Fish shell main config
+    source: configs/fish/config.fish.tmpl
+    mode: template
+    os: [linux, darwin]
+    target:
+      default: ~/.config/fish/config.fish
+
+  - name: fish-plugins
+    description: Fisher plugin manifest
+    source: configs/fish/fish_plugins
+    mode: symlink
+    os: [linux, darwin]
+    target:
+      default: ~/.config/fish/fish_plugins
+
+  - name: fish-functions
+    description: Custom Fish functions (MMCV, proxy_on/off, extract, compress)
+    source: configs/fish/functions/functions.fish
+    mode: symlink
+    os: [linux, darwin]
+    target:
+      default: ~/.config/fish/functions/functions.fish
+
+  - name: fish-prompt
+    description: Custom Fish prompt
+    source: configs/fish/functions/fish_prompt.fish
+    mode: symlink
+    os: [linux, darwin]
+    target:
+      default: ~/.config/fish/functions/fish_prompt.fish
+
+  - name: fish-vars
+    description: Fish mirror & user environment variables
+    source: configs/fish/conf.d/var.fish.tmpl
+    mode: template
+    os: [linux, darwin]
+    target:
+      default: ~/.config/fish/conf.d/var.fish
+
+  - name: nvim
+    description: Neovim (LazyVim) configuration
+    source: configs/nvim
+    mode: symlink
+    target:
+      linux: ~/.config/nvim
+      darwin: ~/.config/nvim
+      windows: "%LOCALAPPDATA%/nvim"
+
+  - name: zellij
+    description: Zellij terminal multiplexer configuration
+    source: configs/zellij/config.kdl
+    mode: symlink
+    os: [linux, darwin]
+    target:
+      default: ~/.config/zellij/config.kdl
+
+  - name: btop
+    description: btop system monitor configuration
+    source: configs/btop/btop.conf
+    mode: symlink
+    os: [linux, darwin]
+    target:
+      default: ~/.config/btop/btop.conf
+
+  - name: pip
+    description: pip configuration (China TUNA mirror toggleable)
+    source: configs/pip/pip.conf.tmpl
+    mode: template
+    target:
+      linux: ~/.pip/pip.conf
+      darwin: ~/.pip/pip.conf
+      windows: "%APPDATA%/pip/pip.ini"
+
+  - name: cargo
+    description: Cargo crates.io mirror configuration (USTC sparse mirror toggleable)
+    source: configs/cargo/config.toml.tmpl
+    mode: template
+    target:
+      default: ~/.cargo/config.toml
+
+  - name: npm
+    description: npm registry configuration
+    source: configs/npm/npmrc.tmpl
+    mode: template
+    target:
+      default: ~/.npmrc
+
+  - name: conda
+    description: Conda channels & mirrors configuration
+    source: configs/conda/condarc.tmpl
+    mode: template
+    target:
+      default: ~/.condarc
+
+  - name: bin-extract
+    description: Universal archive extraction helper script
+    source: configs/bin/extract
+    mode: symlink
+    os: [linux, darwin]
+    target:
+      default: ~/.local/bin/extract
+
+  - name: bin-ppa-mirror
+    description: Ubuntu PPA Launchpad mirror rewrite helper
+    source: configs/bin/ppa-mirror
+    mode: symlink
+    os: [linux]
+    target:
+      default: ~/.local/bin/ppa-mirror
+
+  - name: wsl
+    description: Windows WSL2 networking and memory optimization config
+    source: configs/wsl/wslconfig
+    mode: copy
+    os: [windows]
+    target:
+      windows: ~/.wslconfig
+
+  - name: pwsh-profile
+    description: Windows PowerShell prompt & completion modules (oh-my-posh, Terminal-Icons, posh-git, scoop-completion)
+    source: configs/powershell/profile.ps1
+    mode: symlink
+    os: [windows]
+    target:
+      windows: "%APPDATA%/envctl/user-profile.ps1"

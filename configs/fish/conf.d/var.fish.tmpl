@@ -1,0 +1,10 @@
+# Managed by envctl (template: configs/fish/conf.d/var.fish.tmpl)
+{{- if .Mirrors.Enabled }}
+set -gx MIRROR_TORCH_CONDA {{ .Mirrors.TorchCondaMirror }}
+set -gx MIRROR_PIP {{ .Mirrors.PyPI }}
+set -gx MIRROR_TORCH_PIP {{ .Mirrors.TorchPipMirror }}
+set -gx HF_ENDPOINT {{ .Mirrors.HFEndpoint }}
+{{- end }}
+if test -d "{{ .BinDir }}"; and not contains "{{ .BinDir }}" $PATH
+    set -gx PATH "{{ .BinDir }}" $PATH
+end

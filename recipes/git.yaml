@@ -1,0 +1,61 @@
+name: git
+description: Distributed version control system
+category: core
+binary: git
+version_cmd: "git --version"
+configs:
+  - git
+methods:
+  - id: apt
+    description: Install Git via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: git
+    priority: 90
+  - id: dnf
+    description: Install Git via dnf
+    kind: pkg
+    os: [linux]
+    distro: [fedora, rhel, centos]
+    pkg_manager: dnf
+    package: git
+    priority: 90
+  - id: pacman
+    description: Install Git via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: git
+    priority: 90
+  - id: zypper
+    description: Install Git via zypper
+    kind: pkg
+    os: [linux]
+    distro: [opensuse]
+    pkg_manager: zypper
+    package: git
+    priority: 90
+  - id: brew
+    description: Install Git via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: git
+    priority: 90
+  - id: winget
+    description: Install Git via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: Git.Git
+    priority: 90
+  - id: scoop
+    description: Install Git via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: git
+    priority: 85

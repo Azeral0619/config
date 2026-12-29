@@ -1,0 +1,10 @@
+name: ml
+description: ML/GPU workstation (dev + Miniconda + CUDA & TensorRT path detection)
+extends:
+  - dev
+packages:
+  - miniconda
+  - cuda
+  - tensorrt
+configs:
+  - conda

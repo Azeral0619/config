@@ -1,0 +1,12 @@
+name: dev
+description: Full developer workstation (base + Go, Rust, Node.js and registry mirrors)
+extends:
+  - base
+packages:
+  - go
+  - rust
+  - node
+configs:
+  - pip
+  - cargo
+  - npm

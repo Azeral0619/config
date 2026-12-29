@@ -1,0 +1,70 @@
+name: ripgrep
+description: Fast line-oriented recursive regex search tool (rg)
+category: cli
+binary: rg
+version_cmd: "rg --version"
+methods:
+  - id: github-release
+    description: Download prebuilt ripgrep binary from GitHub Releases
+    kind: github_release
+    repo: BurntSushi/ripgrep
+    extract_mode: binary
+    binary_name: rg
+    asset:
+      linux/amd64: "ripgrep-{{.Version}}-x86_64-unknown-linux-musl.tar.gz"
+      linux/arm64: "ripgrep-{{.Version}}-aarch64-unknown-linux-gnu.tar.gz"
+      darwin/amd64: "ripgrep-{{.Version}}-x86_64-apple-darwin.tar.gz"
+      darwin/arm64: "ripgrep-{{.Version}}-aarch64-apple-darwin.tar.gz"
+      windows/amd64: "ripgrep-{{.Version}}-x86_64-pc-windows-msvc.zip"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install ripgrep via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: ripgrep
+    priority: 90
+  - id: pacman
+    description: Install ripgrep via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: ripgrep
+    priority: 90
+  - id: dnf
+    description: Install ripgrep via dnf
+    kind: pkg
+    os: [linux]
+    distro: [fedora]
+    pkg_manager: dnf
+    package: ripgrep
+    priority: 85
+  - id: apt
+    description: Install ripgrep via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: ripgrep
+    priority: 80
+  - id: scoop
+    description: Install ripgrep via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: ripgrep
+    priority: 90
+  - id: winget
+    description: Install ripgrep via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: BurntSushi.ripgrep.MSVC
+    priority: 85
+  - id: cargo
+    description: Install ripgrep via Cargo
+    kind: cargo
+    package: ripgrep
+    priority: 50

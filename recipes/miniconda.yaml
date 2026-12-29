@@ -1,0 +1,56 @@
+name: miniconda
+description: Miniconda Python/Conda environment distribution
+category: ml
+binary: conda
+version_cmd: "conda --version"
+configs:
+  - conda
+detect_paths:
+  - /usr/local/miniconda3
+  - ~/miniconda3
+  - /opt/conda
+  - /opt/miniconda3
+methods:
+  - id: detect
+    description: Detect existing Miniconda/Conda installation and configure shell hooks
+    kind: detect
+    bin_subdirs: [bin]
+    init_hooks:
+      fish: |
+        if test -x "{{.InstallDir}}/bin/conda"
+            eval "{{.InstallDir}}/bin/conda" "shell.fish" "hook" $argv | source
+        end
+      bash: |
+        if [ -x "{{.InstallDir}}/bin/conda" ]; then
+            eval "$("{{.InstallDir}}/bin/conda" shell.bash hook 2>/dev/null)"
+        fi
+    priority: 90
+
+  - id: installer-script
+    description: Download and install Miniconda3 silently (uses TUNA mirror when mirrors enabled)
+    kind: script
+    os: [linux, darwin]
+    install_dir: "{{.Home}}/miniconda3"
+    bin_subdirs: [bin]
+    install_cmd: |
+      BASE_URL="https://repo.anaconda.com/miniconda"
+      {{if .Mirrors.Enabled}}BASE_URL="{{.Mirrors.CondaMirror}}/miniconda"{{end}}
+      OS_NAME="$(uname -s)"
+      ARCH_NAME="$(uname -m)"
+      [ "$OS_NAME" = "Darwin" ] && OS_NAME="MacOSX"
+      INSTALLER="Miniconda3-latest-${OS_NAME}-${ARCH_NAME}.sh"
+      curl -fSL "${BASE_URL}/${INSTALLER}" -o /tmp/miniconda.sh
+      bash /tmp/miniconda.sh -b -u -p "{{.InstallDir}}"
+      rm -f /tmp/miniconda.sh
+    update_cmd: |
+      "{{.InstallDir}}/bin/conda" update -n base -c defaults conda -y
+    init_hooks:
+      fish: |
+        if test -x "{{.InstallDir}}/bin/conda"
+            eval "{{.InstallDir}}/bin/conda" "shell.fish" "hook" $argv | source
+        end
+      bash: |
+        if [ -x "{{.InstallDir}}/bin/conda" ]; then
+            eval "$("{{.InstallDir}}/bin/conda" shell.bash hook 2>/dev/null)"
+        fi
+    priority: 70

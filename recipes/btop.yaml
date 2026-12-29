@@ -1,0 +1,65 @@
+name: btop
+description: Modern resource monitor (CPU, memory, disks, network, GPU)
+category: cli
+binary: btop
+version_cmd: "btop --version"
+configs:
+  - btop
+methods:
+  - id: github-release
+    description: Download prebuilt btop binary from GitHub Releases
+    kind: github_release
+    repo: aristocratos/btop
+    extract_mode: binary
+    binary_name: btop
+    asset:
+      linux/amd64: "btop-x86_64-linux-musl.tbz"
+      linux/arm64: "btop-aarch64-linux-musl.tbz"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install btop via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: btop
+    priority: 95
+  - id: pacman
+    description: Install btop via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: btop
+    priority: 95
+  - id: dnf
+    description: Install btop via dnf
+    kind: pkg
+    os: [linux]
+    distro: [fedora]
+    pkg_manager: dnf
+    package: btop
+    priority: 90
+  - id: apt
+    description: Install btop via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: btop
+    priority: 80
+  - id: scoop
+    description: Install btop4win via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    scoop_bucket: extras
+    package: btop
+    priority: 90
+  - id: winget
+    description: Install btop4win via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: aristocratos.btop4win
+    priority: 85

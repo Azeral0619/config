@@ -1,0 +1,62 @@
+name: node
+description: Node.js JavaScript runtime and npm
+category: lang
+binary: node
+version_cmd: "node --version"
+configs:
+  - npm
+detect_paths:
+  - /usr/local/nodejs
+  - /opt/nodejs
+  - ~/.local/opt/node
+methods:
+  - id: brew
+    description: Install Node.js via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: node
+    priority: 90
+  - id: pacman
+    description: Install Node.js via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: nodejs
+    priority: 90
+  - id: dnf
+    description: Install Node.js via dnf
+    kind: pkg
+    os: [linux]
+    distro: [fedora]
+    pkg_manager: dnf
+    package: nodejs
+    priority: 90
+  - id: apt
+    description: Install Node.js via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: nodejs
+    priority: 80
+  - id: scoop
+    description: Install Node.js LTS via Scoop (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: nodejs-lts
+    priority: 90
+  - id: winget
+    description: Install Node.js LTS via Winget (Windows)
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: OpenJS.NodeJS.LTS
+    priority: 85
+  - id: detect
+    description: Adopt existing Node.js directory (/usr/local/nodejs, etc.)
+    kind: detect
+    bin_subdirs: [bin]
+    priority: 10

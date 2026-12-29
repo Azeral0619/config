@@ -1,0 +1,10 @@
+# Managed by envctl (template: configs/cargo/config.toml.tmpl)
+{{- if .Mirrors.Enabled }}
+[source.crates-io]
+replace-with = "mirror"
+
+[source.mirror]
+registry = "{{ .Mirrors.CargoRegistry }}"
+{{- else }}
+# Official crates.io default
+{{- end }}

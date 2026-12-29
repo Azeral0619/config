@@ -1,0 +1,56 @@
+name: lazygit
+description: Simple terminal UI for git commands
+category: cli
+binary: lazygit
+version_cmd: "lazygit --version"
+methods:
+  - id: github-release
+    description: Download prebuilt lazygit binary from GitHub Releases
+    kind: github_release
+    repo: jesseduffield/lazygit
+    extract_mode: binary
+    binary_name: lazygit
+    asset:
+      linux/amd64: "lazygit_{{.Version}}_Linux_x86_64.tar.gz"
+      linux/arm64: "lazygit_{{.Version}}_Linux_arm64.tar.gz"
+      darwin/amd64: "lazygit_{{.Version}}_Darwin_x86_64.tar.gz"
+      darwin/arm64: "lazygit_{{.Version}}_Darwin_arm64.tar.gz"
+      windows/amd64: "lazygit_{{.Version}}_Windows_x86_64.zip"
+      windows/arm64: "lazygit_{{.Version}}_Windows_arm64.zip"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install lazygit via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: lazygit
+    priority: 90
+  - id: pacman
+    description: Install lazygit via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: lazygit
+    priority: 90
+  - id: scoop
+    description: Install lazygit via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    scoop_bucket: extras
+    package: lazygit
+    priority: 90
+  - id: winget
+    description: Install lazygit via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: JesseDuffield.lazygit
+    priority: 85
+  - id: go-install
+    description: Build and install lazygit via `go install`
+    kind: go_install
+    package: github.com/jesseduffield/lazygit
+    priority: 50

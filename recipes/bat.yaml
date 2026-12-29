@@ -1,0 +1,62 @@
+name: bat
+description: Cat clone with syntax highlighting and Git integration
+category: cli
+binary: bat
+version_cmd: "bat --version"
+methods:
+  - id: github-release
+    description: Download prebuilt bat binary from GitHub Releases
+    kind: github_release
+    repo: sharkdp/bat
+    extract_mode: binary
+    binary_name: bat
+    asset:
+      linux/amd64: "bat-{{.Tag}}-x86_64-unknown-linux-musl.tar.gz"
+      linux/arm64: "bat-{{.Tag}}-aarch64-unknown-linux-gnu.tar.gz"
+      darwin/amd64: "bat-{{.Tag}}-x86_64-apple-darwin.tar.gz"
+      darwin/arm64: "bat-{{.Tag}}-aarch64-apple-darwin.tar.gz"
+      windows/amd64: "bat-{{.Tag}}-x86_64-pc-windows-msvc.zip"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install bat via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: bat
+    priority: 90
+  - id: pacman
+    description: Install bat via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: bat
+    priority: 90
+  - id: apt
+    description: Install bat via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: bat
+    priority: 75
+  - id: scoop
+    description: Install bat via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: bat
+    priority: 90
+  - id: winget
+    description: Install bat via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: sharkdp.bat
+    priority: 85
+  - id: cargo
+    description: Install bat via Cargo
+    kind: cargo
+    package: bat
+    priority: 50

@@ -1,0 +1,29 @@
+name: base
+description: Core cross-platform shell, editor, and modern CLI utilities
+packages:
+  - git
+  - fish
+  - neovim
+  - fzf
+  - ripgrep
+  - fd
+  - bat
+  - delta
+  - dust
+  - sd
+  - btop
+  - lazygit
+  - zellij
+  - tldr
+configs:
+  - git
+  - fish-config
+  - fish-plugins
+  - fish-functions
+  - fish-prompt
+  - fish-vars
+  - nvim
+  - zellij
+  - btop
+  - bin-extract
+  - bin-ppa-mirror

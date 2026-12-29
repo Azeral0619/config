@@ -1,0 +1,20 @@
+name: tensorrt
+description: NVIDIA TensorRT path detection & shell environment management
+category: ml
+binary: trtexec
+version_cmd: "trtexec --help 2>&1 | head -n 1"
+detect_paths:
+  - /opt/TensorRT
+  - /opt/TensorRT-*
+  - /usr/local/TensorRT*
+  - ~/local/TensorRT*
+methods:
+  - id: detect
+    description: Detect installed TensorRT and register TENSORRT_HOME / PATH / LD_LIBRARY_PATH
+    kind: detect
+    os: [linux]
+    bin_subdirs: [bin]
+    lib_subdirs: [lib]
+    env:
+      TENSORRT_HOME: "{{.InstallDir}}"
+    priority: 100

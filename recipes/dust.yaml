@@ -1,0 +1,47 @@
+name: dust
+description: More intuitive version of du in Rust
+category: cli
+binary: dust
+version_cmd: "dust --version"
+methods:
+  - id: github-release
+    description: Download prebuilt dust binary from GitHub Releases
+    kind: github_release
+    repo: bootandy/dust
+    extract_mode: binary
+    binary_name: dust
+    asset:
+      linux/amd64: "dust-{{.Tag}}-x86_64-unknown-linux-musl.tar.gz"
+      linux/arm64: "dust-{{.Tag}}-aarch64-unknown-linux-gnu.tar.gz"
+      darwin/amd64: "dust-{{.Tag}}-x86_64-apple-darwin.tar.gz"
+      darwin/arm64: "dust-{{.Tag}}-aarch64-apple-darwin.tar.gz"
+      windows/amd64: "dust-{{.Tag}}-x86_64-pc-windows-msvc.zip"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install dust via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: dust
+    priority: 90
+  - id: pacman
+    description: Install dust via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: dust
+    priority: 90
+  - id: scoop
+    description: Install dust via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: dust
+    priority: 90
+  - id: cargo
+    description: Install du-dust via Cargo
+    kind: cargo
+    package: du-dust
+    priority: 50

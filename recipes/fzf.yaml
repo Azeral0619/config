@@ -1,0 +1,58 @@
+name: fzf
+description: Command-line fuzzy finder
+category: cli
+binary: fzf
+version_cmd: "fzf --version"
+methods:
+  - id: github-release
+    description: Download latest fzf binary from GitHub Releases
+    kind: github_release
+    repo: junegunn/fzf
+    extract_mode: binary
+    binary_name: fzf
+    asset:
+      linux/amd64: "fzf-{{.Version}}-linux_amd64.tar.gz"
+      linux/arm64: "fzf-{{.Version}}-linux_arm64.tar.gz"
+      darwin/amd64: "fzf-{{.Version}}-darwin_amd64.tar.gz"
+      darwin/arm64: "fzf-{{.Version}}-darwin_arm64.tar.gz"
+      windows/amd64: "fzf-{{.Version}}-windows_amd64.zip"
+      windows/arm64: "fzf-{{.Version}}-windows_arm64.zip"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install fzf via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: fzf
+    priority: 90
+  - id: pacman
+    description: Install fzf via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: fzf
+    priority: 90
+  - id: apt
+    description: Install fzf via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: fzf
+    priority: 70
+  - id: scoop
+    description: Install fzf via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: fzf
+    priority: 90
+  - id: winget
+    description: Install fzf via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: junegunn.fzf
+    priority: 85

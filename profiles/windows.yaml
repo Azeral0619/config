@@ -1,0 +1,27 @@
+name: windows
+description: Windows workstation profile (PowerShell + Scoop/Winget + GitHub Release CLI tools)
+packages:
+  - git
+  - oh-my-posh
+  - neovim
+  - fzf
+  - ripgrep
+  - fd
+  - bat
+  - delta
+  - dust
+  - sd
+  - btop
+  - lazygit
+  - go
+  - rust
+  - node
+configs:
+  - git
+  - wsl
+  - pwsh-profile
+  - nvim
+  - pip
+  - cargo
+  - npm
+  - conda

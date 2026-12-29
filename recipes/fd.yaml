@@ -1,0 +1,62 @@
+name: fd
+description: Simple, fast and user-friendly alternative to find
+category: cli
+binary: fd
+version_cmd: "fd --version"
+methods:
+  - id: github-release
+    description: Download prebuilt fd binary from GitHub Releases
+    kind: github_release
+    repo: sharkdp/fd
+    extract_mode: binary
+    binary_name: fd
+    asset:
+      linux/amd64: "fd-{{.Tag}}-x86_64-unknown-linux-musl.tar.gz"
+      linux/arm64: "fd-{{.Tag}}-aarch64-unknown-linux-gnu.tar.gz"
+      darwin/amd64: "fd-{{.Tag}}-x86_64-apple-darwin.tar.gz"
+      darwin/arm64: "fd-{{.Tag}}-aarch64-apple-darwin.tar.gz"
+      windows/amd64: "fd-{{.Tag}}-x86_64-pc-windows-msvc.zip"
+    install_dir: "{{.BinDir}}"
+    priority: 95
+  - id: brew
+    description: Install fd via Homebrew
+    kind: pkg
+    os: [darwin, linux]
+    pkg_manager: brew
+    package: fd
+    priority: 90
+  - id: pacman
+    description: Install fd via pacman
+    kind: pkg
+    os: [linux]
+    distro: [arch, manjaro]
+    pkg_manager: pacman
+    package: fd
+    priority: 90
+  - id: apt
+    description: Install fd-find via apt
+    kind: pkg
+    os: [linux]
+    distro: [ubuntu, debian]
+    pkg_manager: apt
+    package: fd-find
+    priority: 75
+  - id: scoop
+    description: Install fd via Scoop
+    kind: pkg
+    os: [windows]
+    pkg_manager: scoop
+    package: fd
+    priority: 90
+  - id: winget
+    description: Install fd via Winget
+    kind: pkg
+    os: [windows]
+    pkg_manager: winget
+    package: sharkdp.fd
+    priority: 85
+  - id: cargo
+    description: Install fd-find via Cargo
+    kind: cargo
+    package: fd-find
+    priority: 50
